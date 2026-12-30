@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سباق السيرة النبوية — نسخة كاملة تعمل بدون إنترنت</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f6f2e8;
+      --card: #ffffff;
+      --content: #faf7f0;
+      --foreground: #1e2421;
+      --muted-foreground: #5c6560;
+      --border: #ddd5c3;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #141a18;
+        --card: #1d2522;
+        --content: #161d1a;
+        --foreground: #f2efe7;
+        --muted-foreground: #a5afa9;
+        --border: #2f3b36;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Geeza Pro", "Tahoma", "Noto Sans Arabic", "Noto Naskh Arabic", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      background: var(--background);
+      color: var(--foreground);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input { font-family: inherit; color: inherit; }
+
+    /* Layout & utility classes (100% offline, zero external CSS dependencies) */
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .gap-0\.5 { gap: 2px; }
+    .gap-1 { gap: 4px; }
+    .gap-1\.5 { gap: 6px; }
+    .gap-2 { gap: 8px; }
+    .gap-2\.5 { gap: 10px; }
+    .gap-3 { gap: 12px; }
+    .gap-3\.5 { gap: 14px; }
+    .gap-4 { gap: 16px; }
+
+    .space-y-1 > * + * { margin-top: 4px; }
+    .space-y-1\.5 > * + * { margin-top: 6px; }
+    .space-y-2 > * + * { margin-top: 8px; }
+    .space-y-3 > * + * { margin-top: 12px; }
+    .space-y-4 > * + * { margin-top: 16px; }
+    .space-y-5 > * + * { margin-top: 20px; }
+
+    .w-full { width: 100%; }
+    .w-7 { width: 28px; }
+    .h-7 { height: 28px; }
+    .w-8 { width: 32px; }
+    .h-8 { height: 32px; }
+    .w-10 { width: 40px; }
+    .h-10 { height: 40px; }
+    .min-w-0 { min-width: 0; }
+    .max-w-xl { max-width: 576px; }
+    .max-w-2xl { max-width: 672px; }
+    .max-w-5xl { max-width: 1024px; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+
+    .p-3 { padding: 12px; }
+    .p-3\.5 { padding: 14px; }
+    .p-4 { padding: 16px; }
+    .p-6 { padding: 24px; }
+    .px-1 { padding-left: 4px; padding-right: 4px; }
+    .px-2 { padding-left: 8px; padding-right: 8px; }
+    .px-2\.5 { padding-left: 10px; padding-right: 10px; }
+    .px-3 { padding-left: 12px; padding-right: 12px; }
+    .px-5 { padding-left: 20px; padding-right: 20px; }
+    .px-6 { padding-left: 24px; padding-right: 24px; }
+    .px-8 { padding-left: 32px; padding-right: 32px; }
+    .px-10 { padding-left: 40px; padding-right: 40px; }
+    .py-0\.5 { padding-top: 2px; padding-bottom: 2px; }
+    .py-1 { padding-top: 4px; padding-bottom: 4px; }
+    .py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
+    .py-2 { padding-top: 8px; padding-bottom: 8px; }
+    .py-2\.5 { padding-top: 10px; padding-bottom: 10px; }
+    .py-3 { padding-top: 12px; padding-bottom: 12px; }
+    .py-3\.5 { padding-top: 14px; padding-bottom: 14px; }
+    .py-4 { padding-top: 16px; padding-bottom: 16px; }
+    .pt-1 { padding-top: 4px; }
+    .pt-2 { padding-top: 8px; }
+    .pb-2 { padding-bottom: 8px; }
+    .mt-0\.5 { margin-top: 2px; }
+    .mt-1 { margin-top: 4px; }
+    .mb-1 { margin-bottom: 4px; }
+    .mb-1\.5 { margin-bottom: 6px; }
+
+    .rounded-lg { border-radius: 8px; }
+    .rounded-xl { border-radius: 12px; }
+    .rounded-2xl { border-radius: 16px; }
+    .rounded-3xl { border-radius: 24px; }
+    .rounded-full { border-radius: 9999px; }
+
+    .border { border: 1px solid var(--border); }
+    .border-2 { border: 2px solid var(--border); }
+    .border-t { border-top: 1px solid var(--border); }
+    .border-b { border-bottom: 1px solid var(--border); }
+    .border-dashed { border-style: dashed; }
+    .border-transparent { border-color: transparent; }
+    .border-white { border-color: #ffffff; }
+    .border-teal { border-color: #0e8da4; }
+    .bg-card { background-color: var(--card); }
+    .bg-content { background-color: var(--content); }
+    .text-fg { color: var(--foreground); }
+    .text-muted { color: var(--muted-foreground); }
+    .text-white { color: #ffffff; }
+
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 14px; }
+    .text-base { font-size: 16px; }
+    .text-lg { font-size: 18px; }
+    .text-xl { font-size: 20px; }
+    .text-2xl { font-size: 24px; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .leading-snug { line-height: 1.45; }
+    .leading-relaxed { line-height: 1.75; }
+    .tracking-tight { letter-spacing: -0.01em; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .shadow { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14); }
+    .cursor-pointer { cursor: pointer; }
+    .transition-all { transition: all 0.2s ease; }
+
+    .hide-mobile { display: none; }
+    .hover-gold:hover { border-color: #d49617; }
+    .hover-subtle:hover { color: var(--foreground); border-color: var(--border); }
+    .input-p1:focus { outline: none; border-color: #0f8a62; }
+    .input-p2:focus { outline: none; border-color: #d96b27; }
+
+    @media (min-width: 640px) {
+      .hide-mobile { display: inline; }
+      .sm-flex-row { flex-direction: row; }
+      .sm-grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm-w-auto { width: auto; }
+      .sm-p-4 { padding: 16px; }
+      .sm-p-6 { padding: 24px; }
+      .sm-p-8 { padding: 32px; }
+      .sm-px-5 { padding-left: 20px; padding-right: 20px; }
+      .sm-py-6 { padding-top: 24px; padding-bottom: 24px; }
+      .sm-text-sm { font-size: 14px; }
+      .sm-text-base { font-size: 16px; }
+      .sm-text-lg { font-size: 18px; }
+      .sm-text-xl { font-size: 20px; }
+      .sm-text-2xl { font-size: 24px; }
+      .sm-text-3xl { font-size: 30px; }
+    }
+
+    @media (min-width: 768px) {
+      .md-grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* Warm ornamental header strip */
+    .top-ornament {
+      height: 5px;
+      background: linear-gradient(90deg, #0d9468 0%, #e09f1f 35%, #d96b27 65%, #0d9468 100%);
+    }
+
+    /* Player & gold theme accents */
+    .p1-bg { background-color: #0f8a62; }
+    .p1-soft { background-color: rgba(15, 138, 98, 0.14); }
+    .p1-border { border-color: #0f8a62; }
+    .p1-text { color: #0f8a62; }
+
+    .p2-bg { background-color: #d96b27; }
+    .p2-soft { background-color: rgba(217, 107, 39, 0.14); }
+    .p2-border { border-color: #d96b27; }
+    .p2-text { color: #d96b27; }
+
+    .gold-bg { background-color: #d49617; }
+    .gold-soft { background-color: rgba(212, 150, 23, 0.16); }
+    .gold-border { border-color: #d49617; }
+    .gold-text { color: #b87900; }
+    @media (prefers-color-scheme: dark) {
+      .gold-text { color: #f0b429; }
+    }
+
+    .elevated-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.14), 0 2px 6px -2px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Race track */
+    .track-scroll {
+      overflow-x: auto;
+      padding: 14px 8px 18px;
+      scrollbar-width: thin;
+      scroll-behavior: smooth;
+    }
+
+    .track-grid {
+      display: flex;
+      flex-direction: row; /* In dir="rtl", Start is on the right and Finish Banner on the left */
+      align-items: stretch;
+      gap: 6px;
+      min-width: max-content;
+      margin: 0 auto;
+    }
+
+    .track-square {
+      position: relative;
+      width: 58px;
+      min-height: 108px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--content);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 3px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    @media (min-width: 720px) {
+      .track-square.compact-fit { width: 50px; }
+      .track-square.wide-fit { width: 76px; }
+    }
+
+    .track-square.start-square {
+      background: linear-gradient(180deg, rgba(14, 141, 164, 0.14) 0%, var(--content) 100%);
+      border-color: rgba(14, 141, 164, 0.55);
+      border-style: dashed;
+      min-width: 60px;
+    }
+
+    .track-square.milestone-square {
+      background: linear-gradient(180deg, rgba(212, 150, 23, 0.12) 0%, var(--content) 100%);
+      border-color: rgba(212, 150, 23, 0.45);
+    }
+
+    .track-square.finish-square {
+      width: 96px;
+      min-height: 108px;
+      border-width: 2.5px;
+      border-color: #d49617;
+      background: linear-gradient(160deg, rgba(212, 150, 23, 0.26) 0%, rgba(15, 138, 98, 0.16) 100%);
+      box-shadow: 0 6px 18px -6px rgba(212, 150, 23, 0.45);
+      overflow: visible;
+    }
+
+    .track-square.active-occupied {
+      box-shadow: 0 0 0 3px rgba(212, 150, 23, 0.28);
+    }
+
+    .track-arrow {
+      display: flex;
+      align-items: center;
+      color: var(--muted-foreground);
+      opacity: 0.45;
+      font-size: 16px;
+      user-select: none;
+    }
+
+    .lane-slot {
+      width: 100%;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .lane-slot.lane-1 { background: rgba(15, 138, 98, 0.08); }
+    .lane-slot.lane-2 { background: rgba(217, 107, 39, 0.08); }
+
+    .player-token {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+      position: relative;
+      z-index: 2;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .player-token.active-turn { animation: tokenPulse 1.6s ease-in-out infinite; }
+    .player-token.just-moved { animation: tokenHop 0.65s cubic-bezier(0.28, 0.84, 0.42, 1); }
+
+    @keyframes tokenPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.24); }
+      50% { transform: scale(1.13); box-shadow: 0 6px 16px rgba(212, 150, 23, 0.55); }
+    }
+
+    @keyframes tokenHop {
+      0% { transform: translateY(0) scale(0.85); }
+      35% { transform: translateY(-18px) scale(1.24); }
+      65% { transform: translateY(0) scale(0.95); }
+      82% { transform: translateY(-6px) scale(1.06); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    @keyframes bannerSway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    .finish-flag-svg {
+      animation: bannerSway 3s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .pop-in { animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .shake-wrong { animation: gentleShake 0.4s ease; }
+
+    /* Tactile Buttons */
+    .btn-primary-game {
+      background: linear-gradient(135deg, #0f8a62 0%, #0b6e4d 100%);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 5px 0 #084f37, 0 10px 20px -8px rgba(15, 138, 98, 0.55);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+      cursor: pointer;
+    }
+    .btn-primary-game:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-primary-game:active { transform: translateY(3px); box-shadow: 0 2px 0 #084f37; }
+
+    .btn-gold-game {
+      background: linear-gradient(135deg, #e0a31e 0%, #c6830a 100%);
+      color: #1c1300;
+      border: none;
+      box-shadow: 0 5px 0 #8d5c03, 0 10px 20px -8px rgba(212, 150, 23, 0.5);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+      cursor: pointer;
+    }
+    .btn-gold-game:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-gold-game:active { transform: translateY(3px); box-shadow: 0 2px 0 #8d5c03; }
+
+    .option-btn {
+      background: var(--content);
+      border: 2px solid var(--border);
+      color: var(--foreground);
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+      text-align: right;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: #d49617;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.25);
+    }
+    .option-btn:disabled { cursor: default; }
+    .option-btn.opt-correct {
+      background: rgba(15, 138, 98, 0.16);
+      border-color: #0f8a62;
+      box-shadow: 0 0 0 2px rgba(15, 138, 98, 0.22);
+    }
+    .option-btn.opt-wrong {
+      background: rgba(210, 65, 58, 0.14);
+      border-color: #d2413a;
+    }
+    .option-btn.opt-muted { opacity: 0.58; }
+
+    .avatar-pill {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--content);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .avatar-pill:hover { transform: scale(1.08); }
+    .avatar-pill.selected-p1 {
+      border-color: #0f8a62;
+      background: rgba(15, 138, 98, 0.16);
+      box-shadow: 0 0 0 2px rgba(15, 138, 98, 0.25);
+    }
+    .avatar-pill.selected-p2 {
+      border-color: #d96b27;
+      background: rgba(217, 107, 39, 0.16);
+      box-shadow: 0 0 0 2px rgba(217, 107, 39, 0.25);
+    }
+
+    .choice-chip {
+      border: 2px solid var(--border);
+      background: var(--content);
+      color: var(--foreground);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .choice-chip.active {
+      border-color: #0f8a62;
+      background: rgba(15, 138, 98, 0.14);
+      font-weight: 700;
+    }
+    .choice-chip:hover { border-color: #d49617; }
+
+    .turn-ring-p1 {
+      border-color: rgba(15, 138, 98, 0.65);
+      box-shadow: 0 8px 26px -10px rgba(15, 138, 98, 0.35);
+    }
+    .turn-ring-p2 {
+      border-color: rgba(217, 107, 39, 0.65);
+      box-shadow: 0 8px 26px -10px rgba(217, 107, 39, 0.35);
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    .finish-checkers {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      width: 100%;
+      height: 10px;
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+    }
+    .finish-checkers span:nth-child(odd) { background: #1f2937; }
+    .finish-checkers span:nth-child(even) { background: #fef3c7; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .player-token.active-turn,
+      .player-token.just-moved,
+      .finish-flag-svg,
+      .pop-in,
+      .shake-wrong { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-ornament"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <main class="max-w-5xl mx-auto px-3 sm-px-5 py-4 sm-py-6 space-y-4">
+    <!-- Top Bar -->
+    <header class="flex items-center justify-between gap-2 pb-2 border-b">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl gold-soft border gold-border flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M14.5 3.5a7.5 7.5 0 1 0 6 12.1A8.5 8.5 0 0 1 14.5 3.5Z" fill="#d49617" stroke="#9d6a00" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M18.2 5.2l.65 1.32 1.46.21-1.06 1.03.25 1.45-1.3-.68-1.3.68.25-1.45-1.06-1.03 1.46-.21.65-1.32Z" fill="#0f8a62"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-lg sm-text-xl font-extrabold tracking-tight truncate" style="margin:0;">سباق السيرة النبوية</h1>
+          <p class="text-xs text-muted truncate" style="margin:0;">تحدٍّ ممتع بين لاعبين من صحيح السيرة النبوية ﷺ</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="sound-toggle" type="button" class="px-2.5 py-2 rounded-xl border bg-card text-xs font-bold flex items-center gap-1.5 cursor-pointer hover-gold" title="تشغيل أو كتم الصوت">
+          <span id="sound-icon" aria-hidden="true">🔊</span>
+          <span class="hide-mobile" id="sound-label">الصوت يعمل</span>
+        </button>
+        <button id="home-btn" type="button" class="hidden px-2.5 py-2 rounded-xl border bg-card text-xs font-bold cursor-pointer hover-gold">
+          الإعدادات
+        </button>
+      </div>
+    </header>
+
+    <!-- SCREEN 1: SETUP -->
+    <section id="setup-screen" class="space-y-4 pop-in">
+      <div class="elevated-card rounded-2xl p-4 sm-p-6 text-center space-y-3">
+        <h2 class="text-xl sm-text-2xl font-extrabold" style="margin:0;">مرحباً بكم في سباق السيرة النبوية!</h2>
+        <p class="text-sm sm-text-base text-muted max-w-2xl mx-auto" style="margin:8px auto 0;">
+          لعبة مشوّقة بين شخصين: يجيب كل لاعب بالتناوب عن سؤال من صحيح السيرة النبوية،
+          وفي كل إجابة صحيحة <strong class="text-fg">يتقدّم مربعاً واحداً إلى الأمام</strong> حتى يصل إلى <strong class="gold-text">لافتة الوصول</strong>!
+        </p>
+
+        <div class="flex items-center justify-center gap-1.5 pt-1 flex-wrap" aria-hidden="true">
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold border border-dashed border-teal bg-content">البداية</span>
+          <span class="text-xs text-muted">←</span>
+          <span class="w-8 h-8 rounded-lg border-2 p1-border p1-soft flex items-center justify-center text-sm">🌙</span>
+          <span class="w-8 h-8 rounded-lg border-2 p2-border p2-soft flex items-center justify-center text-sm">⭐</span>
+          <span class="w-8 h-8 rounded-lg border bg-content text-xs font-bold flex items-center justify-center">3</span>
+          <span class="w-8 h-8 rounded-lg border bg-content text-xs font-bold flex items-center justify-center">4</span>
+          <span class="text-xs text-muted">←</span>
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold border-2 gold-border gold-soft">🏁 الوصول</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm-grid-cols-2 gap-3.5">
+        <!-- Player 1 -->
+        <div class="elevated-card rounded-2xl p-4 space-y-3" style="border-top: 4px solid #0f8a62;">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full p1-bg text-white text-xs font-extrabold flex items-center justify-center">1</span>
+            <h3 class="text-base font-extrabold" style="margin:0;">اللاعب الأول</h3>
+          </div>
+          <div>
+            <label for="p1-name" class="block text-xs font-bold text-muted mb-1">اسم اللاعب:</label>
+            <input id="p1-name" type="text" maxlength="16" value="أحمد" placeholder="اكتب الاسم..."
+              class="w-full px-3 py-2.5 rounded-xl border-2 bg-content text-sm font-bold input-p1" />
+          </div>
+          <div>
+            <span class="block text-xs font-bold text-muted mb-1.5">اختر رمزك:</span>
+            <div id="p1-avatars" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Player 2 -->
+        <div class="elevated-card rounded-2xl p-4 space-y-3" style="border-top: 4px solid #d96b27;">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full p2-bg text-white text-xs font-extrabold flex items-center justify-center">2</span>
+            <h3 class="text-base font-extrabold" style="margin:0;">اللاعب الثاني</h3>
+          </div>
+          <div>
+            <label for="p2-name" class="block text-xs font-bold text-muted mb-1">اسم اللاعب:</label>
+            <input id="p2-name" type="text" maxlength="16" value="سلمى" placeholder="اكتب الاسم..."
+              class="w-full px-3 py-2.5 rounded-xl border-2 bg-content text-sm font-bold input-p2" />
+          </div>
+          <div>
+            <span class="block text-xs font-bold text-muted mb-1.5">اختر رمزك:</span>
+            <div id="p2-avatars" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="elevated-card rounded-2xl p-4 space-y-4">
+        <div class="grid grid-cols-1 md-grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <span class="block text-xs font-extrabold text-muted">عدد مربعات السباق حتى لافتة الوصول:</span>
+            <div id="length-choices" class="grid grid-cols-3 gap-2">
+              <button type="button" data-length="6" class="choice-chip rounded-xl px-2 py-2.5 text-center">
+                <div class="text-base font-extrabold">6</div>
+                <div class="text-xs text-muted">قصير</div>
+              </button>
+              <button type="button" data-length="10" class="choice-chip active rounded-xl px-2 py-2.5 text-center">
+                <div class="text-base font-extrabold">10</div>
+                <div class="text-xs text-muted">متوسط</div>
+              </button>
+              <button type="button" data-length="14" class="choice-chip rounded-xl px-2 py-2.5 text-center">
+                <div class="text-base font-extrabold">14</div>
+                <div class="text-xs text-muted">طويل</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <span class="block text-xs font-extrabold text-muted">محور الأسئلة (من صحيح السيرة):</span>
+            <div id="category-choices" class="flex flex-wrap gap-2">
+              <button type="button" data-cat="all" class="choice-chip active rounded-xl px-3 py-2 text-xs font-bold">الكل (متنوع)</button>
+              <button type="button" data-cat="birth" class="choice-chip rounded-xl px-3 py-2 text-xs font-bold">المولد والنشأة</button>
+              <button type="button" data-cat="revelation" class="choice-chip rounded-xl px-3 py-2 text-xs font-bold">البعثة والوحي</button>
+              <button type="button" data-cat="hijrah" class="choice-chip rounded-xl px-3 py-2 text-xs font-bold">الهجرة والمدينة</button>
+              <button type="button" data-cat="events" class="choice-chip rounded-xl px-3 py-2 text-xs font-bold">الغزوات والأخلاق</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-1 flex justify-center">
+          <button id="start-btn" type="button" class="btn-primary-game w-full sm-w-auto px-10 py-3.5 rounded-2xl text-base sm-text-lg font-extrabold flex items-center justify-center gap-2">
+            <span>ابدأ السباق الآن</span>
+            <span aria-hidden="true">🚀</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="text-center text-xs text-muted">
+        جميع الأسئلة مأخوذة بعناية من صحيح البخاري ومسلم وما صحّ من السيرة النبوية — تعمل اللعبة بالكامل بدون إنترنت!
+      </p>
+    </section>
+
+    <!-- SCREEN 2: ACTIVE GAME -->
+    <section id="game-screen" class="hidden space-y-4">
+      <div class="grid grid-cols-2 gap-3">
+        <div id="score-card-1" class="elevated-card rounded-2xl p-3 flex items-center gap-2.5 transition-all">
+          <div id="sc1-avatar" class="w-10 h-10 rounded-full p1-bg text-white flex items-center justify-center text-xl shrink-0 border-2 border-white shadow"></div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-1">
+              <span id="sc1-name" class="text-sm font-extrabold truncate"></span>
+              <span id="sc1-turn-tag" class="hidden text-xs font-bold px-2 py-0.5 rounded-full p1-bg text-white shrink-0">دوره</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-muted mt-0.5">
+              <span>المربع: <strong id="sc1-pos" class="text-fg">0 / 10</strong></span>
+              <span>•</span>
+              <span>صحيح: <strong id="sc1-correct" class="p1-text">0</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div id="score-card-2" class="elevated-card rounded-2xl p-3 flex items-center gap-2.5 transition-all">
+          <div id="sc2-avatar" class="w-10 h-10 rounded-full p2-bg text-white flex items-center justify-center text-xl shrink-0 border-2 border-white shadow"></div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-1">
+              <span id="sc2-name" class="text-sm font-extrabold truncate"></span>
+              <span id="sc2-turn-tag" class="hidden text-xs font-bold px-2 py-0.5 rounded-full p2-bg text-white shrink-0">دوره</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-muted mt-0.5">
+              <span>المربع: <strong id="sc2-pos" class="text-fg">0 / 10</strong></span>
+              <span>•</span>
+              <span>صحيح: <strong id="sc2-correct" class="p2-text">0</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Race Track Bar -->
+      <div class="elevated-card rounded-2xl p-3 sm-p-4">
+        <div class="flex items-center justify-between gap-2 mb-1 px-1 flex-wrap">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-sm font-extrabold">شريط السباق</span>
+            <span class="text-xs text-muted">كل إجابة صحيحة = خطوة مربع واحد نحو لافتة الوصول ←</span>
+          </div>
+          <span id="round-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-content border shrink-0">السؤال 1</span>
+        </div>
+
+        <div id="track-scroll" class="track-scroll" role="region" aria-label="شريط السباق بين اللاعبين">
+          <div id="track-grid" class="track-grid"></div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-muted px-1 pt-1 border-t">
+          <span>🚩 البداية (من اليمين)</span>
+          <span class="font-bold gold-text">لافتة الوصول (إلى اليسار) 🏁</span>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="question-card" class="elevated-card rounded-2xl p-4 sm-p-6 space-y-4 border-2 transition-all">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="active-player-banner" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs sm-text-sm font-extrabold text-white">
+            <span id="ap-avatar"></span>
+            <span id="ap-text">دور اللاعب</span>
+          </div>
+          <span id="q-category-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-content border text-muted"></span>
+        </div>
+
+        <h2 id="question-text" class="text-lg sm-text-2xl font-extrabold leading-relaxed" style="margin:0;"></h2>
+
+        <div id="options-grid" class="grid grid-cols-1 sm-grid-cols-2 gap-3"></div>
+
+        <div id="feedback-box" class="hidden rounded-2xl p-4 border-2 space-y-2 pop-in">
+          <div class="flex items-start justify-between gap-3 flex-wrap">
+            <div class="space-y-1 flex-1 min-w-0">
+              <div id="feedback-title" class="text-base font-extrabold"></div>
+              <p id="feedback-explanation" class="text-sm leading-relaxed" style="margin:0;"></p>
+              <div class="pt-1 flex flex-wrap items-center gap-2">
+                <span id="feedback-source" class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-card border text-muted"></span>
+              </div>
+            </div>
+            <button id="next-turn-btn" type="button" class="btn-gold-game px-5 py-3 rounded-xl text-sm font-extrabold shrink-0 w-full sm-w-auto">
+              الدور التالي ←
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-center gap-3">
+        <button id="restart-quick-btn" type="button" class="text-xs font-bold text-muted px-3 py-1.5 rounded-lg border border-transparent hover-subtle cursor-pointer" style="background:transparent;">
+          إعادة السباق من البداية ↻
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: VICTORY -->
+    <section id="victory-screen" class="hidden pop-in">
+      <div class="elevated-card rounded-3xl p-6 sm-p-8 text-center space-y-5 border-2 gold-border">
+        <div class="flex justify-center">
+          <svg width="96" height="96" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+            <circle cx="48" cy="48" r="44" fill="rgba(212,150,23,0.16)" stroke="#d49617" stroke-width="2" stroke-dasharray="6 4"/>
+            <path d="M30 22h36v18c0 11.5-8 20-18 20s-18-8.5-18-20V22Z" fill="#f0b429" stroke="#9d6a00" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M30 27H20c0 10 4 17 11 18" stroke="#c6830a" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            <path d="M66 27h10c0 10-4 17-11 18" stroke="#c6830a" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            <rect x="43" y="60" width="10" height="11" fill="#c6830a"/>
+            <rect x="31" y="71" width="34" height="9" rx="4" fill="#0f8a62" stroke="#084f37" stroke-width="2"/>
+            <path d="M48 31l2.8 5.7 6.3.9-4.5 4.4 1 6.2-5.6-3-5.6 3 1-6.2-4.5-4.4 6.3-.9L48 31Z" fill="#fff8dc"/>
+          </svg>
+        </div>
+
+        <div class="space-y-1.5">
+          <p class="text-sm font-extrabold gold-text" style="margin:0;">مبارك الوصول إلى خط النهاية! 🎉</p>
+          <h2 id="winner-headline" class="text-2xl sm-text-3xl font-extrabold" style="margin:0;"></h2>
+          <p id="runner-up-msg" class="text-sm text-muted" style="margin:0;"></p>
+        </div>
+
+        <div id="victory-summary-grid" class="grid grid-cols-1 sm-grid-cols-2 gap-3 max-w-xl mx-auto text-right"></div>
+
+        <div class="flex flex-col sm-flex-row items-center justify-center gap-3 pt-2">
+          <button id="play-again-btn" type="button" class="btn-primary-game w-full sm-w-auto px-8 py-3.5 rounded-2xl text-base font-extrabold">
+            العب سباقاً جديداً ↻
+          </button>
+          <button id="back-setup-btn" type="button" class="w-full sm-w-auto px-6 py-3.5 rounded-2xl border-2 bg-content text-sm font-extrabold cursor-pointer hover-gold">
+            تغيير الأسماء والإعدادات
+          </button>
+        </div>
+
+        <p class="text-xs text-muted pt-2" style="margin:0;">
+          «مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا، سَهَّلَ اللَّهُ لَهُ طَرِيقًا إِلَى الْجَنَّةِ» — صحيح مسلم
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const CATEGORY_LABELS = {
+      birth: "المولد والنشأة",
+      revelation: "البعثة والوحي",
+      hijrah: "الهجرة والمدينة",
+      events: "الغزوات والأخلاق"
+    };
+
+    const QUESTIONS_BANK = [
+      // --- المولد والنشأة ---
+      { cat: "birth", q: "ما هو اسم نبينا الكريم ﷺ واسم أبيه وجدّه؟", options: ["محمد بن عبد الله بن عبد المطلب", "محمد بن عبد المطلب بن عبد الله", "محمد بن عبد مناف بن هاشم", "محمد بن هاشم بن عبد الله"], answer: 0, exp: "اسمه الشريف ﷺ: محمد بن عبد الله بن عبد المطلب بن هاشم من قبيلة قريش.", source: "صحيح مسلم" },
+      { cat: "birth", q: "في أي مدينة وُلد النبي ﷺ؟", options: ["مكة المكرمة", "المدينة المنورة", "الطائف", "القدس"], answer: 0, exp: "وُلد النبي ﷺ في مكة المكرمة، وفيها قضى طفولته وشبابه وبداية دعوته.", source: "السيرة النبوية الصحيحة" },
+      { cat: "birth", q: "ما اسم أم النبي ﷺ؟", options: ["آمنة بنت وهب", "فاطمة بنت أسد", "حليمة السعدية", "خديجة بنت خويلد"], answer: 0, exp: "أم النبي ﷺ هي آمنة بنت وهب، وتوفيت وهو صغير في نحو السادسة من عمره.", source: "السيرة النبوية الصحيحة" },
+      { cat: "birth", q: "في أي عام وُلد النبي ﷺ؟", options: ["عام الفيل", "عام الحزن", "عام الوفود", "عام الفتح"], answer: 0, exp: "وُلد النبي ﷺ في عام الفيل، وهو العام الذي حمى الله فيه الكعبة من جيش أبرهة.", source: "السيرة النبوية الصحيحة" },
+      { cat: "birth", q: "في أي يوم من أيام الأسبوع وُلد النبي ﷺ؟", options: ["يوم الاثنين", "يوم الجمعة", "يوم الخميس", "يوم السبت"], answer: 0, exp: "لما سُئل النبي ﷺ عن صوم يوم الاثنين قال: «ذلك يومٌ وُلدتُ فيه، ويومٌ بُعثتُ فيه».", source: "صحيح مسلم" },
+      { cat: "birth", q: "من هو جد النبي ﷺ الذي كفله واعتنى به بعد وفاة أمه؟", options: ["عبد المطلب", "أبو طالب", "حمزة", "العباس"], answer: 0, exp: "كفله جدّه عبد المطلب بعد وفاة أمه آمنة، وكان يحبه حباً شديداً.", source: "السيرة النبوية الصحيحة" },
+      { cat: "birth", q: "من هو عم النبي ﷺ الذي كفله بعد وفاة جدّه عبد المطلب؟", options: ["أبو طالب", "العباس بن عبد المطلب", "أبو لهب", "عبد مناف"], answer: 0, exp: "تولى عمه أبو طالب رعايته وحمايته منذ صغره حتى كبر وبُعث بالنبوة.", source: "متفق عليه (البخاري ومسلم)" },
+      { cat: "birth", q: "ما اسم مرضعة النبي ﷺ من بادية بني سعد؟", options: ["حليمة السعدية", "أم أيمن", "أسماء بنت أبي بكر", "فاطمة بنت أسد"], answer: 0, exp: "نشأ النبي ﷺ رضيعاً في بادية بني سعد عند مرضعته حليمة السعدية، فحلت البركة في بيتها.", source: "السيرة النبوية الصحيحة" },
+      { cat: "birth", q: "بماذا كان يُلقّب النبي ﷺ بين أهل مكة قبل البعثة؟", options: ["الصادق الأمين", "الفاروق", "ذو النورين", "سيف الله"], answer: 0, exp: "اشتهر النبي ﷺ بين قومه بصدقه وأمانته حتى كانوا يحفظون عنده أماناتهم.", source: "السيرة النبوية الصحيحة" },
+      { cat: "birth", q: "ما العمل الذي عمل فيه النبي ﷺ في صغره قبل أن يعمل بالتجارة؟", options: ["رعي الغنم", "الصيد البحري", "الحدادة", "الزراعة"], answer: 0, exp: "قال النبي ﷺ: «ما بعث الله نبياً إلا رعى الغنم»، فكان يرعاها لأهل مكة، ثم عمل بالتجارة.", source: "صحيح البخاري" },
+      { cat: "birth", q: "من هي أول زوجة تزوجها النبي ﷺ؟", options: ["خديجة بنت خويلد رضي الله عنها", "عائشة رضي الله عنها", "حفصة رضي الله عنها", "أم سلمة رضي الله عنها"], answer: 0, exp: "تزوج النبي ﷺ بالسيدة خديجة رضي الله عنها، وكانت خير عونٍ له ومصدّقةً لدعوته.", source: "صحيح البخاري" },
+
+      // --- البعثة والوحي ---
+      { cat: "revelation", q: "كم كان عمر النبي ﷺ عندما نزل عليه الوحي أول مرة؟", options: ["40 سنة", "25 سنة", "30 سنة", "50 سنة"], answer: 0, exp: "بُعث النبي ﷺ بالرسالة وأنزل الله عليه الوحي وهو في الأربعين من عمره.", source: "متفق عليه (البخاري ومسلم)" },
+      { cat: "revelation", q: "ما اسم الغار الذي كان النبي ﷺ يتعبّد فيه حين نزل عليه الوحي؟", options: ["غار حراء", "غار ثور", "غار أحد", "غار بدر"], answer: 0, exp: "كان النبي ﷺ يخلو في غار حراء بجبل النور للتأمل والعبادة قبل البعثة، وهناك نزل عليه الوحي.", source: "صحيح البخاري" },
+      { cat: "revelation", q: "من هو المَلَك الذي نزل بالوحي على النبي ﷺ؟", options: ["جبريل عليه السلام", "ميكائيل عليه السلام", "إسرافيل عليه السلام", "مالك عليه السلام"], answer: 0, exp: "جاءه جبريل عليه السلام بأمر الله تعالى، وقال له: اقرأ! فنزل القرآن الكريم.", source: "صحيح البخاري" },
+      { cat: "revelation", q: "ما هي أول آية نزلت من القرآن الكريم على النبي ﷺ؟", options: ["﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ﴾", "﴿الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ﴾", "﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾", "﴿إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ﴾"], answer: 0, exp: "أول ما نزل من القرآن الكريم هو مطلع سورة العلق: ﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ﴾.", source: "صحيح البخاري" },
+      { cat: "revelation", q: "من هي أول من آمنت بالنبي ﷺ وصدّقته من النساء؟", options: ["خديجة بنت خويلد رضي الله عنها", "أسماء بنت أبي بكر رضي الله عنها", "حفصة بنت عمر رضي الله عنها", "فاطمة الزهراء رضي الله عنها"], answer: 0, exp: "آمنت السيدة خديجة رضي الله عنها فوراً بالنبي ﷺ وثبّتت قلبه وطمأنته حين نزل عليه الوحي.", source: "صحيح البخاري" },
+      { cat: "revelation", q: "من هو صديق النبي ﷺ وأول من آمن به من الرجال الأحرار؟", options: ["أبو بكر الصديق رضي الله عنه", "عمر بن الخطاب رضي الله عنه", "خالد بن الوليد رضي الله عنه", "عثمان بن عفان رضي الله عنه"], answer: 0, exp: "قال النبي ﷺ عن أبي بكر إنه صدّقه وآمن به ولم يتردد حين كذّبه كثير من قومه.", source: "السيرة النبوية الصحيحة" },
+      { cat: "revelation", q: "إلى أين هاجر عدد من الصحابة الأوائل في الهجرة الأولى لحماية دينهم؟", options: ["الحبشة", "المدينة المنورة", "مصر", "العراق"], answer: 0, exp: "أشار عليهم النبي ﷺ بالهجرة إلى الحبشة لأن فيها ملكاً عادلاً (النجاشي) لا يُظلم عنده أحد.", source: "صحيح البخاري" },
+      { cat: "revelation", q: "في أي رحلة عظيمة فُرضت الصلوات الخمس على المسلمين؟", options: ["الإسراء والمعراج", "الهجرة إلى المدينة", "صلح الحديبية", "حجة الوداع"], answer: 0, exp: "في ليلة الإسراء والمعراج فرض الله تعالى الصلوات الخمس في اليوم والليلة رحمةً بالأمة.", source: "متفق عليه (البخاري ومسلم)" },
+      { cat: "revelation", q: "كم عدد الصلوات المفروضة على المسلم في كل يوم وليلة؟", options: ["5 صلوات", "3 صلوات", "7 صلوات", "10 صلوات"], answer: 0, exp: "فرض الله خمس صلوات في اليوم والليلة: الفجر والظهر والعصر والمغرب والعشاء، ولها أجر خمسين.", source: "متفق عليه (البخاري ومسلم)" },
+      { cat: "revelation", q: "من هو الصحابي الذي عُذّب في حرّ مكة لصموده على الإيمان وكان يردد: «أحدٌ أحدٌ»؟", options: ["بلال بن رباح رضي الله عنه", "مصعب بن عمير رضي الله عنه", "سلمان الفارسي رضي الله عنه", "صهيب الرومي رضي الله عنه"], answer: 0, exp: "صبر بلال بن رباح رضي الله عنه على الأذى وهو يقول «أحدٌ أحدٌ»، ثم اشتراه أبو بكر وأعتقه.", source: "السيرة النبوية الصحيحة" },
+
+      // --- الهجرة والمدينة ---
+      { cat: "hijrah", q: "من هو الصحابي الذي رافق النبي ﷺ في رحلة الهجرة من مكة إلى المدينة؟", options: ["أبو بكر الصديق رضي الله عنه", "عمر بن الخطاب رضي الله عنه", "حمزة بن عبد المطلب رضي الله عنه", "الزبير بن العوام رضي الله عنه"], answer: 0, exp: "صحب أبو بكر الصديق رضي الله عنه النبي ﷺ في الهجرة، وهو الصاحب المذكور في القرآن الكريم.", source: "صحيح البخاري" },
+      { cat: "hijrah", q: "ما اسم الغار الذي اختبأ فيه النبي ﷺ وأبو بكر في طريق الهجرة؟", options: ["غار ثور", "غار حراء", "غار بدر", "غار أحد"], answer: 0, exp: "مكث النبي ﷺ وصاحبه أبو بكر في غار ثور، وفيه قال له: «لا تحزن إن الله معنا».", source: "القرآن الكريم وصحيح البخاري" },
+      { cat: "hijrah", q: "ما هو الاسم القديم للمدينة المنورة قبل هجرة النبي ﷺ إليها؟", options: ["يثرب", "الطائف", "تبوك", "خيبر"], answer: 0, exp: "كانت تُسمّى يثرب، فلما هاجر إليها النبي ﷺ سُمّيت المدينة المنورة وطيبة.", source: "صحيح البخاري" },
+      { cat: "hijrah", q: "ما هو أول مسجد بُني عند وصول النبي ﷺ إلى أطراف المدينة المنورة؟", options: ["مسجد قباء", "المسجد الأقصى", "مسجد القبلتين", "مسجد الغمامة"], answer: 0, exp: "بنى النبي ﷺ مسجد قباء وهو أول مسجد أسّسه المسلمون، وكان يأتيه النبي ﷺ كل سبت.", source: "صحيح البخاري" },
+      { cat: "hijrah", q: "ماذا كان يُسمّى المسلمون الذين هاجروا من مكة إلى المدينة؟", options: ["المهاجرون", "الأنصار", "الوفود", "التابعون"], answer: 0, exp: "المهاجرون هم الذين تركوا ديارهم وأموالهم في مكة وهاجروا في سبيل الله إلى المدينة.", source: "صحيح البخاري" },
+      { cat: "hijrah", q: "ماذا كان يُسمّى أهل المدينة الذين استقبلوا النبي ﷺ والمهاجرين ونصروهم؟", options: ["الأنصار", "المهاجرون", "قريش", "ثقيف"], answer: 0, exp: "الأنصار هم أهل المدينة الذين آووا إخوانهم المهاجرين وتقاسموا معهم الديار والأرزاق بمحبة.", source: "صحيح البخاري" },
+      { cat: "hijrah", q: "بين مَن ومَن آخى النبي ﷺ عندما وصل إلى المدينة المنورة؟", options: ["بين المهاجرين والأنصار", "بين التجار فقط", "بين أهل مكة وحدهم", "بين الصغار فقط"], answer: 0, exp: "آخى النبي ﷺ بين المهاجرين والأنصار ليكونوا إخوة متحابّين متعاونين في الخير.", source: "صحيح البخاري" },
+      { cat: "hijrah", q: "إلى أين كان المسلمون يتوجهون في صلاتهم أولاً قبل تحويل القبلة إلى الكعبة؟", options: ["بيت المقدس", "المدينة المنورة", "الطائف", "اليمن"], answer: 0, exp: "صلّى المسلمون نحو بيت المقدس ستة عشر أو سبعة عشر شهراً، ثم أمر الله بالتوجّه إلى الكعبة المشرفة.", source: "صحيح البخاري" },
+      { cat: "hijrah", q: "من هو الصحابي الشجاع الذي أُطلق عليه «مؤذّن الرسول ﷺ»؟", options: ["بلال بن رباح رضي الله عنه", "أبو هريرة رضي الله عنه", "سعد بن معاذ رضي الله عنه", "معاذ بن جبل رضي الله عنه"], answer: 0, exp: "اختار النبي ﷺ بلال بن رباح رضي الله عنه لصوته النديّ الجميل ليرفع الأذان في المسجد النبوي.", source: "صحيح البخاري" },
+
+      // --- الغزوات والأخلاق ---
+      { cat: "events", q: "ما هي أول غزوة كبرى انتصر فيها المسلمون في السنة الثانية للهجرة؟", options: ["غزوة بدر", "غزوة أحد", "غزوة الخندق", "غزوة تبوك"], answer: 0, exp: "في غزوة بدر الكبرى في رمضان نصر الله النبي ﷺ وأصحابه رغم قلة عددهم.", source: "صحيح البخاري" },
+      { cat: "events", q: "في أي غزوة اقترح سلمان الفارسي رضي الله عنه حفر خندق لحماية المدينة؟", options: ["غزوة الأحزاب (الخندق)", "غزوة بدر", "غزوة حنين", "غزوة خيبر"], answer: 0, exp: "اقترح سلمان الفارسي رضي الله عنه حفر الخندق حول المدينة، وعمل النبي ﷺ مع أصحابه في الحفر.", source: "السيرة النبوية الصحيحة" },
+      { cat: "events", q: "من هو الصحابي الذي وصفه النبي ﷺ بأنه «سيفٌ من سيوف الله»؟", options: ["خالد بن الوليد رضي الله عنه", "أبو عبيدة بن الجراح رضي الله عنه", "سعد بن أبي وقاص رضي الله عنه", "عبد الله بن عمر رضي الله عنه"], answer: 0, exp: "قال النبي ﷺ يوم مؤتة عن خالد بن الوليد: «حتى أخذ الراية سيفٌ من سيوف الله».", source: "صحيح البخاري" },
+      { cat: "events", q: "كيف عامل النبي ﷺ أهل مكة يوم فتح مكة في السنة الثامنة للهجرة؟", options: ["عفا عنهم وسامحهم", "طردهم جميعاً من مكة", "أمر بسجنهم جميعاً", "رفض دخولهم بيوتهم"], answer: 0, exp: "ضرب النبي ﷺ أعظم مثال في الرحمة والتسامح حين فتح مكة فعفا عن أهلها وآمنهم.", source: "السيرة النبوية الصحيحة" },
+      { cat: "events", q: "ماذا قالت أم المؤمنين عائشة رضي الله عنها حين سُئلت عن خُلُق النبي ﷺ؟", options: ["كان خُلُقُه القرآن", "كان لا يبتسم أبداً", "كان يغضب بسرعة", "كان لا يزور الناس"], answer: 0, exp: "أي أنه ﷺ كان يطبّق كل ما أمر به القرآن من الصدق والرحمة والعدل والتواضع.", source: "صحيح مسلم" },
+      { cat: "events", q: "كم سنة خدم أنس بن مالك رضي الله عنه النبي ﷺ ولم يسمع منه كلمة «أفٍّ» قط؟", options: ["10 سنوات", "سنة واحدة", "3 سنوات", "20 سنة"], answer: 0, exp: "قال أنس رضي الله عنه: خدمتُ النبي ﷺ عشر سنين، فما قال لي أفٍّ قط، ولا لمَ صنعتَ كذا.", source: "متفق عليه (البخاري ومسلم)" },
+      { cat: "events", q: "ماذا كان يفعل النبي ﷺ عندما يسمع بكاء طفل في الصلاة؟", options: ["يخفّف الصلاة رحمةً بأمه", "يطيل الصلاة أكثر", "يخرج من المسجد فوراً", "يوبّخ الطفل"], answer: 0, exp: "قال ﷺ: «إني لأدخل في الصلاة وأنا أريد إطالتها، فأسمع بكاء الصبي فأتجوّز في صلاتي مخافة أن تشقّ على أمه».", source: "متفق عليه (البخاري ومسلم)" },
+      { cat: "events", q: "بماذا أوصى النبي ﷺ الغلام عمر بن أبي سلمة عند بدء الطعام؟", options: ["سمِّ الله وكل بيمينك وكل مما يليك", "كُل بسرعة قبل غيرك", "كُل باليد اليسرى", "لا تتكلم أبداً طوال اليوم"], answer: 0, exp: "علّم النبي ﷺ الأطفال بلطف آداب الطعام: التسمية، والأكل باليمين، ومن الجانب القريب منا.", source: "متفق عليه (البخاري ومسلم)" },
+      { cat: "events", q: "مَن هما حفيدَا النبي ﷺ اللذان كان يحبّهما ويداعبهما كثيراً؟", options: ["الحسن والحسين رضي الله عنهما", "معاذ وسالم رضي الله عنهما", "زيد وأسامة رضي الله عنهما", "طلحة والزبير رضي الله عنهما"], answer: 0, exp: "هما ابنا فاطمة الزهراء وعلي بن أبي طالب رضي الله عنهما، وكان النبي ﷺ يرحمهما ويحبهما حباً شديداً.", source: "متفق عليه (البخاري ومسلم)" },
+      { cat: "events", q: "كم مرة حجّ النبي ﷺ بعد هجرته إلى المدينة؟", options: ["مرة واحدة (حجة الوداع)", "ثلاث مرات", "خمس مرات", "سبع مرات"], answer: 0, exp: "حجّ النبي ﷺ حجة واحدة بعد الهجرة في السنة العاشرة، وسُمّيت حجة الوداع.", source: "صحيح مسلم" },
+      { cat: "events", q: "في أي مدينة تُوفي النبي ﷺ ودُفن؟", options: ["المدينة المنورة", "مكة المكرمة", "الطائف", "خيبر"], answer: 0, exp: "تُوفي النبي ﷺ ودُفن في حجرة السيدة عائشة رضي الله عنها في المسجد النبوي بالمدينة المنورة.", source: "صحيح البخاري" },
+      { cat: "events", q: "كم كان عمر النبي ﷺ عندما تُوفي؟", options: ["63 سنة", "50 سنة", "70 سنة", "45 سنة"], answer: 0, exp: "تُوفي النبي ﷺ وله من العمر ثلاث وستون سنة، بعد أن أدّى الرسالة وأبلغ الأمانة.", source: "متفق عليه (البخاري ومسلم)" }
+    ];
+
+    const AVATAR_CHOICES = ["🌙", "⭐", "🐪", "🌴", "🕌", "🧭"];
+    const ARABIC_LETTERS = ["أ", "ب", "ج", "د"];
+
+    const state = {
+      soundEnabled: true,
+      trackLength: 10,
+      category: "all",
+      players: [
+        { name: "أحمد", avatar: "🌙", pos: 0, correct: 0, asked: 0, streak: 0 },
+        { name: "سلمى", avatar: "⭐", pos: 0, correct: 0, asked: 0, streak: 0 }
+      ],
+      turn: 0,
+      roundNum: 1,
+      deck: [],
+      deckIndex: 0,
+      currentQuestion: null,
+      answered: false,
+      lastMovedPlayer: -1,
+      winner: -1
+    };
+
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = "sine", startOffset = 0, gainVal = 0.12) {
+      if (!state.soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + startOffset;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function soundCorrect() {
+      playTone(523.25, 0.14, "triangle", 0, 0.14);
+      playTone(659.25, 0.14, "triangle", 0.1, 0.14);
+      playTone(783.99, 0.28, "triangle", 0.2, 0.16);
+    }
+    function soundStep() {
+      playTone(360, 0.08, "sine", 0.34, 0.11);
+      playTone(490, 0.12, "sine", 0.42, 0.12);
+    }
+    function soundWrong() {
+      playTone(300, 0.18, "sine", 0, 0.11);
+      playTone(245, 0.26, "sine", 0.13, 0.11);
+    }
+    function soundWin() {
+      const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+      const times = [0, 0.12, 0.24, 0.38, 0.56, 0.68];
+      const durs  = [0.14, 0.14, 0.14, 0.18, 0.12, 0.48];
+      notes.forEach((n, i) => playTone(n, durs[i], "triangle", times[i], 0.16));
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildDeck() {
+      const filtered = state.category === "all"
+        ? QUESTIONS_BANK
+        : QUESTIONS_BANK.filter(q => q.cat === state.category);
+      state.deck = shuffle(filtered);
+      state.deckIndex = 0;
+    }
+
+    function nextQuestionFromDeck() {
+      if (state.deckIndex >= state.deck.length) buildDeck();
+      const raw = state.deck[state.deckIndex++];
+      const indexed = raw.options.map((text, idx) => ({ text, isCorrect: idx === raw.answer }));
+      const mixed = shuffle(indexed);
+      return {
+        cat: raw.cat,
+        q: raw.q,
+        options: mixed.map(x => x.text),
+        correctIndex: mixed.findIndex(x => x.isCorrect),
+        exp: raw.exp,
+        source: raw.source
+      };
+    }
+
+    function el(id) { return document.getElementById(id); }
+
+    function showScreen(name) {
+      ["setup-screen", "game-screen", "victory-screen"].forEach(id => {
+        el(id).classList.toggle("hidden", id !== name);
+      });
+      el("home-btn").classList.toggle("hidden", name === "setup-screen");
+    }
+
+    function renderAvatarPickers() {
+      [0, 1].forEach(pIdx => {
+        const container = el(`p${pIdx + 1}-avatars`);
+        container.innerHTML = "";
+        AVATAR_CHOICES.forEach(emoji => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "avatar-pill" + (state.players[pIdx].avatar === emoji ? ` selected-p${pIdx + 1}` : "");
+          btn.textContent = emoji;
+          btn.setAttribute("aria-label", `اختيار الرمز ${emoji}`);
+          btn.addEventListener("click", () => {
+            state.players[pIdx].avatar = emoji;
+            renderAvatarPickers();
+          });
+          container.appendChild(btn);
+        });
+      });
+    }
+
+    function bindSetupControls() {
+      renderAvatarPickers();
+      el("length-choices").querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.trackLength = Number(btn.dataset.length);
+          el("length-choices").querySelectorAll("button").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+        });
+      });
+      el("category-choices").querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.cat;
+          el("category-choices").querySelectorAll("button").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+        });
+      });
+      el("start-btn").addEventListener("click", startNewGame);
+    }
+
+    function startNewGame() {
+      const n1 = el("p1-name").value.trim() || "اللاعب الأول";
+      const n2 = el("p2-name").value.trim() || "اللاعب الثاني";
+      state.players[0] = { ...state.players[0], name: n1, pos: 0, correct: 0, asked: 0, streak: 0 };
+      state.players[1] = { ...state.players[1], name: n2, pos: 0, correct: 0, asked: 0, streak: 0 };
+      state.turn = 0;
+      state.roundNum = 1;
+      state.answered = false;
+      state.lastMovedPlayer = -1;
+      state.winner = -1;
+      stopConfetti();
+      buildDeck();
+      showScreen("game-screen");
+      loadNextTurn();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function replaySameSettings() {
+      state.players[0] = { ...state.players[0], pos: 0, correct: 0, asked: 0, streak: 0 };
+      state.players[1] = { ...state.players[1], pos: 0, correct: 0, asked: 0, streak: 0 };
+      state.turn = 0;
+      state.roundNum = 1;
+      state.answered = false;
+      state.lastMovedPlayer = -1;
+      state.winner = -1;
+      stopConfetti();
+      buildDeck();
+      showScreen("game-screen");
+      loadNextTurn();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function createFinishBannerSvg() {
+      return `
+        <svg class="finish-flag-svg" width="48" height="44" viewBox="0 0 48 44" fill="none" aria-hidden="true">
+          <rect x="8" y="4" width="4" height="38" rx="2" fill="#8d5c03"/>
+          <circle cx="10" cy="4" r="3" fill="#e0a31e"/>
+          <path d="M12 7h28c2 0 3 1.5 2 3.2l-3.5 6.3L42 22.8c1 1.7 0 3.2-2 3.2H12V7Z" fill="#0f8a62" stroke="#084f37" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M23 11.2a5.5 5.5 0 1 0 4.3 9 6.2 6.2 0 0 1-4.3-9Z" fill="#fde68a"/>
+          <path d="M29.2 12.6l.55 1.1 1.2.18-.87.85.2 1.2-1.08-.57-1.08.57.2-1.2-.87-.85 1.2-.18.55-1.1Z" fill="#fef3c7"/>
+        </svg>
+      `;
+    }
+
+    function renderTrack() {
+      const grid = el("track-grid");
+      grid.innerHTML = "";
+      const N = state.trackLength;
+      const fitClass = N >= 12 ? "compact-fit" : (N <= 6 ? "wide-fit" : "");
+
+      for (let i = 0; i <= N; i++) {
+        const isStart = i === 0;
+        const isFinish = i === N;
+        const isMid = !isStart && !isFinish && (i === Math.floor(N / 2));
+
+        const sq = document.createElement("div");
+        sq.className = "track-square " + fitClass;
+        sq.dataset.square = String(i);
+        if (isStart) sq.classList.add("start-square");
+        if (isFinish) sq.classList.add("finish-square");
+        if (isMid) sq.classList.add("milestone-square");
+
+        const p1Here = state.players[0].pos === i;
+        const p2Here = state.players[1].pos === i;
+        if ((state.turn === 0 && p1Here) || (state.turn === 1 && p2Here)) {
+          sq.classList.add("active-occupied");
+        }
+
+        const label = document.createElement("div");
+        label.className = "w-full text-center flex flex-col items-center gap-0.5";
+
+        if (isFinish) {
+          label.innerHTML = `
+            ${createFinishBannerSvg()}
+            <span class="text-xs font-extrabold gold-text">لافتة الوصول</span>
+            <div class="finish-checkers mt-0.5">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          `;
+        } else if (isStart) {
+          label.innerHTML = `<span class="text-xs font-extrabold" style="color:#0e8da4;">البداية</span>`;
+        } else {
+          label.innerHTML = `<span class="text-xs font-extrabold ${isMid ? "gold-text" : "text-muted"}">${i}</span>`;
+        }
+        sq.appendChild(label);
+
+        const slotsWrap = document.createElement("div");
+        slotsWrap.className = "w-full space-y-1 mt-1";
+
+        [0, 1].forEach(pIdx => {
+          const lane = document.createElement("div");
+          lane.className = `lane-slot lane-${pIdx + 1}`;
+          if (state.players[pIdx].pos === i) {
+            const tok = document.createElement("div");
+            tok.className = `player-token ${pIdx === 0 ? "p1-bg" : "p2-bg"}`;
+            if (state.turn === pIdx && state.winner === -1 && !state.answered) {
+              tok.classList.add("active-turn");
+            }
+            if (state.lastMovedPlayer === pIdx) {
+              tok.classList.add("just-moved");
+            }
+            tok.textContent = state.players[pIdx].avatar;
+            tok.title = state.players[pIdx].name;
+            lane.appendChild(tok);
+          }
+          slotsWrap.appendChild(lane);
+        });
+
+        sq.appendChild(slotsWrap);
+        grid.appendChild(sq);
+
+        if (!isFinish && N <= 6) {
+          const arrow = document.createElement("div");
+          arrow.className = "track-arrow";
+          arrow.textContent = "‹";
+          arrow.setAttribute("aria-hidden", "true");
+          grid.appendChild(arrow);
+        }
+      }
+
+      const targetPos = state.lastMovedPlayer >= 0
+        ? state.players[state.lastMovedPlayer].pos
+        : state.players[state.turn].pos;
+      const targetEl = grid.querySelector(`[data-square="${targetPos}"]`);
+      const scroller = el("track-scroll");
+      if (targetEl && scroller.scrollWidth > scroller.clientWidth + 10) {
+        requestAnimationFrame(() => {
+          targetEl.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        });
+      }
+    }
+
+    function renderScoreCards() {
+      [0, 1].forEach(i => {
+        const p = state.players[i];
+        const card = el(`score-card-${i + 1}`);
+        const tag = el(`sc${i + 1}-turn-tag`);
+        const isActive = state.turn === i && state.winner === -1;
+
+        el(`sc${i + 1}-avatar`).textContent = p.avatar;
+        el(`sc${i + 1}-name`).textContent = p.name;
+        el(`sc${i + 1}-pos`).textContent = `${p.pos} / ${state.trackLength}`;
+        el(`sc${i + 1}-correct`).textContent = String(p.correct);
+
+        card.classList.remove("turn-ring-p1", "turn-ring-p2");
+        if (isActive) card.classList.add(i === 0 ? "turn-ring-p1" : "turn-ring-p2");
+        tag.classList.toggle("hidden", !isActive);
+      });
+      el("round-badge").textContent = `السؤال ${state.roundNum}`;
+    }
+
+    function loadNextTurn() {
+      state.answered = false;
+      state.lastMovedPlayer = -1;
+      state.currentQuestion = nextQuestionFromDeck();
+
+      const p = state.players[state.turn];
+      const q = state.currentQuestion;
+
+      const qCard = el("question-card");
+      qCard.classList.remove("turn-ring-p1", "turn-ring-p2");
+      qCard.classList.add(state.turn === 0 ? "turn-ring-p1" : "turn-ring-p2");
+
+      const apBanner = el("active-player-banner");
+      apBanner.className = `inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs sm-text-sm font-extrabold text-white ${state.turn === 0 ? "p1-bg" : "p2-bg"}`;
+      el("ap-avatar").textContent = p.avatar;
+      el("ap-text").textContent = `دور: ${p.name}`;
+
+      el("q-category-badge").textContent = CATEGORY_LABELS[q.cat] || "السيرة النبوية";
+      el("question-text").textContent = q.q;
+
+      const optsGrid = el("options-grid");
+      optsGrid.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn rounded-2xl p-3.5 sm-p-4 flex items-center gap-3 text-sm sm-text-base font-bold w-full";
+        btn.dataset.index = String(idx);
+
+        const badge = document.createElement("span");
+        badge.className = "w-8 h-8 rounded-xl bg-card border flex items-center justify-center text-xs font-extrabold shrink-0";
+        badge.textContent = ARABIC_LETTERS[idx];
+
+        const label = document.createElement("span");
+        label.className = "flex-1 leading-snug";
+        label.textContent = optText;
+
+        btn.appendChild(badge);
+        btn.appendChild(label);
+        btn.addEventListener("click", () => handleAnswer(idx));
+        optsGrid.appendChild(btn);
+      });
+
+      el("feedback-box").classList.add("hidden");
+      renderScoreCards();
+      renderTrack();
+    }
+
+    function handleAnswer(selectedIdx) {
+      if (state.answered || state.winner !== -1) return;
+      state.answered = true;
+
+      const pIdx = state.turn;
+      const p = state.players[pIdx];
+      const q = state.currentQuestion;
+      const isCorrect = selectedIdx === q.correctIndex;
+
+      p.asked += 1;
+
+      const optionBtns = Array.from(el("options-grid").querySelectorAll("button"));
+      optionBtns.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correctIndex) {
+          btn.classList.add("opt-correct");
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.add("opt-wrong", "shake-wrong");
+        } else {
+          btn.classList.add("opt-muted");
+        }
+      });
+
+      const fb = el("feedback-box");
+      const fbTitle = el("feedback-title");
+      const fbExp = el("feedback-explanation");
+      const fbSrc = el("feedback-source");
+      const nextBtn = el("next-turn-btn");
+
+      fb.classList.remove("hidden");
+      fbExp.textContent = q.exp;
+      fbSrc.textContent = `المصدر: ${q.source}`;
+
+      if (isCorrect) {
+        p.correct += 1;
+        p.streak += 1;
+        p.pos = Math.min(state.trackLength, p.pos + 1);
+        state.lastMovedPlayer = pIdx;
+
+        soundCorrect();
+        soundStep();
+
+        fb.style.borderColor = "#0f8a62";
+        fb.style.background = "rgba(15, 138, 98, 0.12)";
+
+        if (p.pos >= state.trackLength) {
+          state.winner = pIdx;
+          fbTitle.textContent = `أحسنت يا ${p.name}! وصلتَ إلى لافتة الوصول 🎉`;
+          nextBtn.textContent = "شاهد احتفال الفوز 🏆";
+        } else {
+          const left = state.trackLength - p.pos;
+          fbTitle.textContent = `أحسنت يا ${p.name}! تقدّمت مربعاً واحداً إلى الأمام 🌟 (متبقٍّ ${left})`;
+          const other = state.players[1 - pIdx];
+          nextBtn.textContent = `الدور التالي: ${other.name} ←`;
+        }
+      } else {
+        p.streak = 0;
+        state.lastMovedPlayer = -1;
+        soundWrong();
+
+        fb.style.borderColor = "#d96b27";
+        fb.style.background = "rgba(217, 107, 39, 0.11)";
+        fbTitle.textContent = `لا بأس يا ${p.name}، الإجابة الصحيحة هي: ${q.options[q.correctIndex]}`;
+        const other = state.players[1 - pIdx];
+        nextBtn.textContent = `الدور التالي: ${other.name} ←`;
+      }
+
+      renderScoreCards();
+      renderTrack();
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function advanceTurn() {
+      if (!state.answered) return;
+      if (state.winner !== -1) { showVictory(); return; }
+      state.turn = 1 - state.turn;
+      state.roundNum += 1;
+      loadNextTurn();
+    }
+
+    function showVictory() {
+      const wIdx = state.winner;
+      const lIdx = 1 - wIdx;
+      const winner = state.players[wIdx];
+      const other = state.players[lIdx];
+
+      el("winner-headline").textContent = `${winner.avatar} فاز ${winner.name} بالسباق!`;
+      el("runner-up-msg").textContent = `عمل رائع ومجهود جميل جداً أيضاً من ${other.name} ${other.avatar} — أنتم جميعاً فائزون بمعرفة السيرة النبوية!`;
+
+      const summary = el("victory-summary-grid");
+      summary.innerHTML = "";
+      [winner, other].forEach((p, rank) => {
+        const isWin = rank === 0;
+        const pct = p.asked > 0 ? Math.round((p.correct / p.asked) * 100) : 0;
+        const card = document.createElement("div");
+        card.className = "rounded-2xl p-4 border-2 bg-content space-y-2";
+        card.style.borderColor = isWin ? "#d49617" : "var(--border)";
+
+        const topRow = document.createElement("div");
+        topRow.className = "flex items-center justify-between gap-2";
+
+        const playerMeta = document.createElement("div");
+        playerMeta.className = "flex items-center gap-2 min-w-0";
+
+        const avatarSpan = document.createElement("span");
+        avatarSpan.className = "text-2xl";
+        avatarSpan.textContent = p.avatar;
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "font-extrabold truncate";
+        nameSpan.textContent = p.name;
+
+        playerMeta.appendChild(avatarSpan);
+        playerMeta.appendChild(nameSpan);
+
+        const rankBadge = document.createElement("span");
+        rankBadge.className = `text-xs font-extrabold px-2.5 py-1 rounded-full ${isWin ? "gold-bg" : "bg-card border"}`;
+        if (isWin) rankBadge.style.color = "#1c1300";
+        rankBadge.textContent = isWin ? "المركز الأول" : "مشارك رائع";
+
+        topRow.appendChild(playerMeta);
+        topRow.appendChild(rankBadge);
+
+        const statsRow = document.createElement("div");
+        statsRow.className = "grid grid-cols-3 gap-2 text-center pt-1";
+        statsRow.innerHTML = `
+          <div class="rounded-xl bg-card border py-1.5">
+            <div class="text-sm font-extrabold">${p.pos}/${state.trackLength}</div>
+            <div class="text-xs text-muted">المربع</div>
+          </div>
+          <div class="rounded-xl bg-card border py-1.5">
+            <div class="text-sm font-extrabold p1-text">${p.correct}</div>
+            <div class="text-xs text-muted">صحيح</div>
+          </div>
+          <div class="rounded-xl bg-card border py-1.5">
+            <div class="text-sm font-extrabold">${pct}%</div>
+            <div class="text-xs text-muted">الدقة</div>
+          </div>
+        `;
+
+        card.appendChild(topRow);
+        card.appendChild(statsRow);
+        summary.appendChild(card);
+      });
+
+      showScreen("victory-screen");
+      soundWin();
+      launchConfetti();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    let confettiFrame = null;
+    let particles = [];
+
+    function resizeCanvas() {
+      const c = el("confetti-canvas");
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+    }
+
+    function launchConfetti() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      resizeCanvas();
+      const c = el("confetti-canvas");
+      const palette = ["#0f8a62", "#e0a31e", "#d96b27", "#0e8da4", "#fde68a", "#e85d75"];
+      particles = Array.from({ length: 120 }, () => ({
+        x: Math.random() * c.width,
+        y: -20 - Math.random() * c.height * 0.4,
+        w: 6 + Math.random() * 8,
+        h: 4 + Math.random() * 6,
+        vx: (Math.random() - 0.5) * 3.5,
+        vy: 2.5 + Math.random() * 4,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.2,
+        color: palette[Math.floor(Math.random() * palette.length)]
+      }));
+
+      const ctx = c.getContext("2d");
+      let ticks = 0;
+
+      function step() {
+        ticks++;
+        ctx.clearRect(0, 0, c.width, c.height);
+        let active = 0;
+        particles.forEach(pt => {
+          pt.x += pt.vx;
+          pt.y += pt.vy;
+          pt.rot += pt.vrot;
+          pt.vy += 0.04;
+          if (pt.y < c.height + 30) {
+            active++;
+            ctx.save();
+            ctx.translate(pt.x, pt.y);
+            ctx.rotate(pt.rot);
+            ctx.fillStyle = pt.color;
+            ctx.fillRect(-pt.w / 2, -pt.h / 2, pt.w, pt.h);
+            ctx.restore();
+          }
+        });
+        if (active > 0 && ticks < 320) {
+          confettiFrame = requestAnimationFrame(step);
+        } else {
+          ctx.clearRect(0, 0, c.width, c.height);
+          confettiFrame = null;
+        }
+      }
+      if (confettiFrame) cancelAnimationFrame(confettiFrame);
+      confettiFrame = requestAnimationFrame(step);
+    }
+
+    function stopConfetti() {
+      if (confettiFrame) {
+        cancelAnimationFrame(confettiFrame);
+        confettiFrame = null;
+      }
+      const c = el("confetti-canvas");
+      const ctx = c.getContext("2d");
+      ctx.clearRect(0, 0, c.width, c.height);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    el("sound-toggle").addEventListener("click", () => {
+      state.soundEnabled = !state.soundEnabled;
+      el("sound-icon").textContent = state.soundEnabled ? "🔊" : "🔇";
+      el("sound-label").textContent = state.soundEnabled ? "الصوت يعمل" : "الصوت مكتوم";
+    });
+    el("next-turn-btn").addEventListener("click", advanceTurn);
+    el("restart-quick-btn").addEventListener("click", replaySameSettings);
+    el("play-again-btn").addEventListener("click", replaySameSettings);
+    el("home-btn").addEventListener("click", () => { stopConfetti(); showScreen("setup-screen"); });
+    el("back-setup-btn").addEventListener("click", () => { stopConfetti(); showScreen("setup-screen"); });
+
+    document.addEventListener("keydown", e => {
+      if (el("game-screen").classList.contains("hidden")) return;
+      if (e.key === "Enter" && state.answered) {
+        e.preventDefault();
+        advanceTurn();
+      } else if (!state.answered && ["1", "2", "3", "4"].includes(e.key)) {
+        handleAnswer(Number(e.key) - 1);
+      }
+    });
+
+    bindSetupControls();
+    resizeCanvas();
+  </script>
+</body>
+</html>
