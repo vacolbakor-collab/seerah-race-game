@@ -1,0 +1,33 @@
+{
+  "name": "سباق السيرة النبوية",
+  "short_name": "سباق السيرة",
+  "description": "لعبة تعليمية تفاعلية للأطفال بين لاعبين بأسئلة واضحة وموثقة من صحيح السيرة النبوية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0d7a58",
+  "theme_color": "#0f8a62",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
